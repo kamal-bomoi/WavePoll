@@ -96,6 +96,7 @@ body {
   padding-bottom: 0;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: _ */
 .wave-footer {
   padding: 1rem;
   text-align: center;
