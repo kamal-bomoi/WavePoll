@@ -125,6 +125,7 @@ Base local variables are in `.env.example`.
 Primary ones:
 
 - `NODE_ENV`
+- `DATABASE_URL`
 - `APP_BASE_URL`
 - `COOKIE_SECRET` (minimum 32 characters)
 - `UPSTASH_REDIS_REST_URL`
@@ -138,20 +139,11 @@ Primary ones:
 
 Database configuration:
 
-- You can configure the database using either:
-  - `DATABASE_URL`
-  - or all of:
-    - `DATABASE_HOST`
-    - `DATABASE_PORT`
-    - `DATABASE_NAME`
-    - `DATABASE_USER`
-    - `DATABASE_PASSWORD`
-- If both `DATABASE_URL` and the individual fields are set, `DATABASE_URL` takes precedence.
-
-Production-only TLS note (`NODE_ENV=production`):
-
-- `DATABASE_CA_CERT` (optional)
-- `DATABASE_TLS_REJECT_UNAUTHORIZED` (optional)
+- `DATABASE_URL` (required): PostgreSQL connection string used by the app.
+  - Local development: the Postgres container from `docker compose`.
+  - Production: any managed Postgres. The app runs on serverless, so use a pooled connection string if your provider offers one.
+  - Include `sslmode=verify-full` in the URL for remote databases.
+- `DATABASE_URL_UNPOOLED` (optional): direct, non-pooled connection string. Used only by `drizzle-kit` for migrations. If not set, `DATABASE_URL` is used instead.
 
 ### Feature-Specific Environment Variables
 
@@ -195,7 +187,8 @@ Database (Drizzle):
 
 ```bash
 yarn db:generate
+yarn db:push          # local dev
 yarn db:migrate:dev
-yarn db:push
+yarn db:migrate:prod  # applies migrations to production (needs DATABASE_URL_UNPOOLED)
 yarn db:studio
 ```

@@ -4,6 +4,7 @@ import { Button, Group, Stack, Text, ThemeIcon } from "@mantine/core";
 import { IconHome2, IconWaveSine } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ColorSchemeToggle } from "@/components/color-scheme-toggle";
 
 export function WavePollHeader({
   title,
@@ -23,13 +24,7 @@ export function WavePollHeader({
             <IconWaveSine size={20} />
           </ThemeIcon>
           <div>
-            <Text
-              component={Link}
-              href="/"
-              fw={800}
-              c="dark"
-              className="wave-text-link"
-            >
+            <Text component={Link} href="/" fw={800} className="wave-text-link">
               WavePoll
             </Text>
             {title && (
@@ -40,17 +35,20 @@ export function WavePollHeader({
           </div>
         </Group>
 
-        {show_back_to_studio && (
-          <Button
-            component={Link}
-            href="/studio"
-            variant="light"
-            color="indigo"
-            leftSection={<IconHome2 size={16} />}
-          >
-            Back to Studio
-          </Button>
-        )}
+        <Group gap="sm">
+          <ColorSchemeToggle />
+          {show_back_to_studio && (
+            <Button
+              component={Link}
+              href="/studio"
+              variant="light"
+              color="indigo"
+              leftSection={<IconHome2 size={16} />}
+            >
+              Back to Studio
+            </Button>
+          )}
+        </Group>
       </Group>
 
       {subtitle && (

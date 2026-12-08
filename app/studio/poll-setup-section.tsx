@@ -200,7 +200,7 @@ export function PollSetupSection({
       )}
 
       {form.values.type === "text" && (
-        <Card withBorder radius="md" bg="gray.0">
+        <Card withBorder radius="md" bg="var(--mantine-color-default-hover)">
           <Group>
             <IconMessage size={16} />
             <Text size="sm">Audience can submit one short comment each.</Text>

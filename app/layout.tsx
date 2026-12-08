@@ -5,11 +5,12 @@ import "../styles.css";
 import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Barlow } from "next/font/google";
 import { Providers } from "./providers";
 
-const manrope = Manrope({
+const barlow = Barlow({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap"
 });
 
@@ -32,10 +33,10 @@ export default function RootLayout({
       lang="en"
       {...mantineHtmlProps}
       suppressHydrationWarning
-      className={manrope.className}
+      className={barlow.className}
     >
       <head>
-        <ColorSchemeScript />
+        <ColorSchemeScript defaultColorScheme="auto" />
         <link rel="shortcut icon" href="/favicon.svg" />
         <meta
           name="viewport"
