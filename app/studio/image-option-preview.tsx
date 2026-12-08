@@ -35,7 +35,7 @@ export function ImageOptionPreview({
         style={{
           height: 180,
           borderRadius: 8,
-          border: "1px dashed var(--mantine-color-gray-4)",
+          border: "1px dashed var(--mantine-color-default-border)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center"

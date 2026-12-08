@@ -6,9 +6,11 @@ import {
   Stack,
   Switch,
   Text,
-  Title
+  Title,
+  useComputedColorScheme
 } from "@mantine/core";
 import { IconMoodPlus, IconX } from "@tabler/icons-react";
+import type { Theme } from "emoji-picker-react";
 import dynamic from "next/dynamic";
 import type { StudioForm } from "@/app/studio/page";
 import { MAX_REACTION_EMOJIS } from "@/utils/constants";
@@ -23,6 +25,8 @@ const EmojiPicker = dynamic(() => import("emoji-picker-react"), {
 });
 
 export function LiveBehaviorSection({ form }: { form: StudioForm }) {
+  const color_scheme = useComputedColorScheme("light");
+  const emoji_theme = (color_scheme === "dark" ? "dark" : "light") as Theme;
   const emojis = form.values.reaction_emojis;
   const reactions_enabled = Array.isArray(emojis);
   const selected_emojis = emojis ?? [];
@@ -82,6 +86,7 @@ export function LiveBehaviorSection({ form }: { form: StudioForm }) {
                 <Popover.Dropdown p={0}>
                   <EmojiPicker
                     width="100%"
+                    theme={emoji_theme}
                     lazyLoadEmojis
                     onEmojiClick={(emoji_data) => add_emoji(emoji_data.emoji)}
                   />

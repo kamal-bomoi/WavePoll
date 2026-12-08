@@ -1,7 +1,11 @@
 "use client";
 
 import { ProgressProvider } from "@bprogress/next/app";
-import { MantineProvider, v8CssVariablesResolver } from "@mantine/core";
+import {
+  MantineProvider,
+  useComputedColorScheme,
+  v8CssVariablesResolver
+} from "@mantine/core";
 import { useMounted } from "@mantine/hooks";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
@@ -24,6 +28,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={client}>
       <MantineProvider
         theme={theme}
+        defaultColorScheme="auto"
         cssVariablesResolver={v8CssVariablesResolver}
       >
         <ProgressProvider
@@ -33,20 +38,29 @@ export function Providers({ children }: { children: React.ReactNode }) {
           shallowRouting
         >
           <RealtimeProvider>{children}</RealtimeProvider>
-          <Toaster
-            position="top-right"
-            expand
-            richColors
-            duration={3000}
-            closeButton
-            visibleToasts={5}
-            toastOptions={{
-              className: "wave-toast"
-            }}
-          />
+          <WaveToaster />
         </ProgressProvider>
       </MantineProvider>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
+  );
+}
+
+function WaveToaster() {
+  const color_scheme = useComputedColorScheme("light");
+
+  return (
+    <Toaster
+      theme={color_scheme}
+      position="top-right"
+      expand
+      richColors
+      duration={3000}
+      closeButton
+      visibleToasts={5}
+      toastOptions={{
+        className: "wave-toast"
+      }}
+    />
   );
 }

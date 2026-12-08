@@ -8,13 +8,13 @@ export const styles: MantineThemeComponents = {
       withBorder: true,
       radius: "lg"
     },
-    styles: (theme) => ({
+    styles: {
       root: {
-        borderColor: theme.colors.slate?.[2] ?? theme.colors.gray[2],
-        backgroundColor: theme.white,
-        boxShadow: "0 14px 44px rgba(15, 23, 42, 0.08)"
+        borderColor: "var(--wave-border)",
+        backgroundColor: "var(--wave-surface)",
+        boxShadow: "var(--wave-shadow)"
       }
-    })
+    }
   }),
   Card: Card.extend({
     defaultProps: {
@@ -22,13 +22,13 @@ export const styles: MantineThemeComponents = {
       radius: "lg",
       p: "lg"
     },
-    styles: (theme) => ({
+    styles: {
       root: {
-        borderColor: theme.colors.slate?.[2] ?? theme.colors.gray[2],
-        backgroundColor: theme.white,
-        boxShadow: "0 12px 36px rgba(15, 23, 42, 0.06)"
+        borderColor: "var(--wave-border)",
+        backgroundColor: "var(--wave-surface)",
+        boxShadow: "var(--wave-shadow)"
       }
-    })
+    }
   }),
   Button: Button.extend({
     defaultProps: {

@@ -13,6 +13,18 @@ export const colors: MantineThemeOverride["colors"] = {
     "#1F2937",
     "#111827"
   ],
+  dark: [
+    "#E2E8F0",
+    "#CBD5E1",
+    "#94A3B8",
+    "#64748B",
+    "#475569",
+    "#334155",
+    "#1E293B",
+    "#0F172A",
+    "#0B1220",
+    "#070B14"
+  ],
   red: [
     "#FEF2F2",
     "#FEE2E2",

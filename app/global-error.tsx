@@ -31,10 +31,10 @@ export default function GlobalError({
   return (
     <html lang="en">
       <head>
-        <ColorSchemeScript />
+        <ColorSchemeScript defaultColorScheme="auto" />
       </head>
       <body>
-        <MantineProvider theme={theme}>
+        <MantineProvider theme={theme} defaultColorScheme="auto">
           <div className="wave-page">
             <Container size="sm">
               <Stack gap="md">
