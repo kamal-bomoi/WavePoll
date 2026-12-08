@@ -5,7 +5,7 @@ import { colors } from "./colors";
 import { styles } from "./styles";
 
 export const theme = createTheme({
-  fontFamily: "Manrope, sans-serif",
+  fontFamily: "Barlow, sans-serif",
   primaryColor: "indigo",
   defaultRadius: "lg",
   components: styles,
